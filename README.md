@@ -13,9 +13,9 @@ A frontend-only e-commerce website for auto parts, built with HTML, CSS and Java
 
 ## Links
 
-- **Live website:** https://YOUR-USERNAME.github.io/autozone-auto-parts/
-- **GitHub repository:** https://github.com/YOUR-USERNAME/autozone-auto-parts
-- **YouTube demo:** https://www.youtube.com/watch?v=YOUR-VIDEO-ID
+- **Live website:** https://girija1128.github.io/autozone-auto-parts/
+- **GitHub repository:** https://github.com/girija1128/autozone-auto-parts
+- **YouTube demo:** https://youtu.be/7llki-ztpt4
 
 > Replace the `YOUR-...` parts with your real links before submitting.
 
@@ -109,20 +109,6 @@ autozone-auto-parts/
 4. Fill in the address and use a test card: `4242 4242 4242 4242`, expiry `12/30`, CVV `123`.
 5. After placing the order, open **Account → Orders** to see the tracker.
 
-## Screenshots
-
-Add your screenshots to the `screenshots/` folder and update the file names below.
-
-| Page | Screenshot |
-|---|---|
-| Home (desktop) | ![Home desktop](screenshots/home-desktop.png) |
-| Home (mobile) | ![Home mobile](screenshots/home-mobile.png) |
-| Product listing | ![Product listing](screenshots/product-listing.png) |
-| Product detail | ![Product detail](screenshots/product-detail.png) |
-| Cart | ![Cart](screenshots/cart.png) |
-| Checkout | ![Checkout](screenshots/checkout.png) |
-| Account | ![Account](screenshots/account.png) |
-
 ## Learning outcomes
 
 - Structuring a multi-page site with semantic HTML
@@ -150,9 +136,9 @@ Add your screenshots to the `screenshots/` folder and update the file names belo
 
 ## Author
 
-- **Name:** YOUR NAME
+- **Name:** Girija Shankar Pattanayak
 - **Student Code:** DAS-EC-006
-- **GitHub:** https://github.com/YOUR-USERNAME
+- **GitHub:** https://github.com/girija1128
 
 ## Submission
 
