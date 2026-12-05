@@ -4,10 +4,167 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AutoZone - Auto Parts & Accessories</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>AutoZone is working!</h1>
+
+<!-- ===== Navigation ===== -->
+<header class="navbar">
+    <a class="logo" href="#home">AUTO<b>ZONE</b></a>
+    <nav id="nav" aria-label="Main">
+        <a href="#home">Home</a>
+        <a href="#products">All parts</a>
+        <a href="#products/engine">Engine</a>
+        <a href="#products/brakes">Brakes &amp; Tires</a>
+        <a href="#products/lighting">Lighting</a>
+        <a href="#products/accessories">Accessories</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <form id="nav-search" role="search">
+        <input id="q" type="search" placeholder="Search parts or brands" aria-label="Search parts">
+        <button class="btn sm">Search</button>
+    </form>
+    <div class="icons">
+        <a href="#account" id="acct-link">Sign in</a>
+        <a href="#cart">Cart <span class="cart-count" id="cart-count">0</span></a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">&#9776;</button>
+</header>
+
+<main>
+    <!-- ===== Home ===== -->
+    <section id="v-home" class="view">
+        <div class="hero"><div class="hero-in">
+            <h1>Keep it running.</h1>
+            <p>Engine parts, brakes, tires, batteries and accessories. Pick your vehicle and we show only what fits.</p>
+            <form id="finder" class="finder">
+                <label>Vehicle<select id="fv"></select></label>
+                <label>Category<select id="fc"></select></label>
+                <button class="btn">Find parts</button>
+            </form>
+        </div></div>
+        <div class="wrap">
+            <h2>Shop by category</h2><div class="cats" id="cats"></div>
+            <h2>Top-rated parts</h2><div class="grid" id="featured"></div>
+            <h2>Deals</h2><div class="grid" id="deals"></div>
+        </div>
+    </section>
+
+    <!-- ===== Product listing ===== -->
+    <section id="v-products" class="view wrap">
+        <h2>Shop parts</h2>
+        <div class="shop">
+            <aside class="filters panel">
+                <label>Search<input id="f-search" type="search" placeholder="Name or brand"></label>
+                <label>Category<select id="f-cat"></select></label>
+                <label>Brand<select id="f-brand"></select></label>
+                <label>Vehicle type<select id="f-veh"></select></label>
+                <label>Max price: <output id="f-price-out">$150</output>
+                    <input id="f-price" type="range" min="10" max="150" step="5" value="150"></label>
+                <label>Sort by
+                    <select id="f-sort"><option value="">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Rating</option></select></label>
+                <button type="button" class="btn ghost" id="f-clear">Clear filters</button>
+            </aside>
+            <div><p id="count" class="note" aria-live="polite"></p><div class="grid" id="grid"></div></div>
+        </div>
+    </section>
+
+    <!-- ===== Product detail (filled by JS) ===== -->
+    <section id="v-product" class="view wrap"></section>
+
+    <!-- ===== Cart (filled by JS) ===== -->
+    <section id="v-cart" class="view wrap"><h2>Your cart</h2><div id="cart-body"></div></section>
+
+    <!-- ===== Checkout ===== -->
+    <section id="v-checkout" class="view wrap">
+        <h2>Checkout</h2>
+        <div class="two">
+            <form id="co-form" class="panel">
+                <h3>Shipping address</h3>
+                <label>Full name<input name="name" required></label>
+                <label>Phone<input name="phone" required pattern="[0-9+ \-]{7,15}" title="7 to 15 digits"></label>
+                <label>Address<input name="address" required></label>
+                <div class="row"><label>City<input name="city" required></label><label>PIN / ZIP<input name="zip" required></label></div>
+                <h3>Payment method</h3>
+                <div class="pay">
+                    <label><input type="radio" name="pay" value="Card" checked> Card</label>
+                    <label><input type="radio" name="pay" value="UPI"> UPI</label>
+                    <label><input type="radio" name="pay" value="Cash on delivery"> Cash on delivery</label>
+                </div>
+                <div id="card-fields">
+                    <label>Card number<input name="card" inputmode="numeric" placeholder="4242 4242 4242 4242" autocomplete="off"></label>
+                    <div class="row"><label>Expiry<input name="exp" placeholder="MM/YY"></label><label>CVV<input name="cvv" inputmode="numeric" placeholder="123" autocomplete="off"></label></div>
+                </div>
+                <p class="err" id="co-err" aria-live="polite"></p>
+                <button class="btn block" id="pay-btn">Place order</button>
+                <p class="note">Payment is simulated. No real charge is made.</p>
+            </form>
+            <aside class="panel" id="co-summary"></aside>
+        </div>
+    </section>
+
+    <!-- ===== Account (filled by JS) ===== -->
+    <section id="v-account" class="view wrap"></section>
+
+    <!-- ===== Login / Register ===== -->
+    <section id="v-login" class="view wrap narrow">
+        <div class="tabs">
+            <button class="tab on" data-act="authtab" data-t="login">Sign in</button>
+            <button class="tab" data-act="authtab" data-t="register">Create account</button>
+        </div>
+        <p id="login-note" class="note"></p>
+        <form id="login-form" class="panel">
+            <label>Email<input name="email" type="email" required></label>
+            <label>Password<input name="pass" type="password" required></label>
+            <p class="err" id="login-err" aria-live="polite"></p>
+            <button class="btn block">Sign in</button>
+        </form>
+        <form id="reg-form" class="panel" hidden>
+            <label>Full name<input name="name" required></label>
+            <label>Email<input name="email" type="email" required></label>
+            <label>Password (6+ characters)<input name="pass" type="password" minlength="6" required></label>
+            <p class="err" id="reg-err" aria-live="polite"></p>
+            <button class="btn block">Create account</button>
+        </form>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="v-about" class="view wrap narrow">
+        <h2>About AutoZone</h2>
+        <p>AutoZone started in a small garage with one rule: sell only parts we would put in our own cars. Today we stock engine, brake, lighting and accessory parts from brands mechanics already trust.</p>
+        <h3>Our mission</h3>
+        <p>Make it easy to find the right part for your vehicle, at a fair price, delivered on time.</p>
+        <h3>The team</h3>
+        <div class="team">
+            <div class="panel"><div class="avatar">AR</div><strong>Arjun Rao</strong><p class="note">Founder, master mechanic</p></div>
+            <div class="panel"><div class="avatar">MK</div><strong>Meera Kapoor</strong><p class="note">Head of sourcing</p></div>
+            <div class="panel"><div class="avatar">SD</div><strong>Sam D'Souza</strong><p class="note">Customer support</p></div>
+        </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="v-contact" class="view wrap narrow">
+        <h2>Contact us</h2>
+        <p>AutoZone Parts Centre, 12 Industrial Road, Chennai 600032<br>Phone: +91 98765 43210<br>Email: support@autozone.example</p>
+        <form id="contact-form" class="panel">
+            <label>Name<input name="name" required></label>
+            <label>Email<input name="email" type="email" required></label>
+            <label>Message<textarea name="msg" rows="4" required></textarea></label>
+            <button class="btn">Send message</button>
+            <p class="ok" id="contact-ok" aria-live="polite"></p>
+        </form>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 AutoZone. Student project, WD-EC-006 / DAS-EC-006. Task link: <a href="https://www.freeinternships.in/blog/">freeinternships.in/blog</a></p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script src="script.js"></script>
 </body>
 </html>
